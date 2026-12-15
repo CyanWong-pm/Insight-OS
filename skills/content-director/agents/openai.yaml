@@ -1,0 +1,4 @@
+interface:
+  display_name: "内容导演"
+  short_description: "根据读者问题与证据，共同规划文章角度、正文结构和每一项视觉任务"
+  default_prompt: "使用 $content-director 为这批研究材料规划一篇内容，说明怎样讲清楚、哪些地方需要图以及如何制作。"

@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://insight-os.local/schemas/artifact-plan.schema.json",
+  "title": "Product Insight Artifact Plan",
+  "type": "object",
+  "required": ["story_angle", "blocks", "deliverables"],
+  "additionalProperties": false,
+  "properties": {
+    "story_angle": {"type": "string", "minLength": 1},
+    "blocks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["type", "purpose"],
+        "additionalProperties": false,
+        "properties": {
+          "type": {
+            "enum": ["hero", "source_screenshot", "experience_screenshot", "comparison_table", "chart", "generated_diagram"]
+          },
+          "purpose": {"type": "string", "minLength": 1},
+          "content": {"type": "string"},
+          "evidence_id": {"type": ["string", "null"]},
+          "experiment_id": {"type": ["string", "null"]},
+          "inputs": {"type": "array", "items": {"type": "string"}},
+          "metadata": {"type": "object"}
+        }
+      }
+    },
+    "deliverables": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["kind"],
+        "additionalProperties": false,
+        "properties": {
+          "kind": {"enum": ["pptx", "docx", "pdf", "markdown", "spreadsheet", "social_post"]},
+          "channel": {"type": "string"},
+          "pages": {"type": ["integer", "null"], "minimum": 1},
+          "metadata": {"type": "object"}
+        }
+      }
+    },
+    "rationale": {"type": "string"},
+    "created_at": {"type": "string"}
+  }
+}

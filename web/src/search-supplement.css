@@ -1,0 +1,14 @@
+.search-supplement {
+  margin-block: 1.25rem;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+.search-supplement header { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .35rem 1rem; }
+.search-supplement h3 { margin: 0; font-size: var(--text-ui); }
+.search-supplement small { color: var(--text-muted); font-size: var(--text-caption); }
+.search-supplement a { display: inline-flex; align-items: center; gap: .35rem; }
+.search-supplement blockquote { margin: .5rem 0 0; padding-left: .8rem; border-left: 2px solid var(--border); color: var(--text-muted); line-height: 1.65; }
+.search-supplement p, .search-evidence { margin: .65rem 0; }
+.search-supplement summary { cursor: pointer; }

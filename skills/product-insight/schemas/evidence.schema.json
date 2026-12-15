@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://insight-os.local/schemas/evidence.schema.json",
+  "title": "Product Insight Evidence",
+  "type": "object",
+  "required": ["id", "product_id", "case_id", "run_id", "kind", "source", "assets", "supports", "contradicts", "reliability"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {"type": "string", "minLength": 1},
+    "product_id": {"type": "string", "minLength": 1},
+    "case_id": {"type": "string", "minLength": 1},
+    "run_id": {"type": "string", "minLength": 1},
+    "kind": {"enum": ["fact", "observation", "experiment"]},
+    "source": {
+      "type": "object",
+      "required": ["captured_at"],
+      "additionalProperties": false,
+      "properties": {
+        "url": {"type": ["string", "null"]},
+        "title": {"type": ["string", "null"]},
+        "captured_at": {"type": "string", "minLength": 1}
+      }
+    },
+    "excerpt": {"type": "string"},
+    "observation": {"type": "string"},
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "kind"],
+        "properties": {
+          "id": {"type": "string"},
+          "kind": {"type": "string"},
+          "path": {"type": ["string", "null"]},
+          "url": {"type": ["string", "null"]},
+          "mime_type": {"type": ["string", "null"]},
+          "metadata": {"type": "object"}
+        }
+      }
+    },
+    "supports": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "contradicts": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "reliability": {"type": "number", "minimum": 0, "maximum": 1},
+    "freshness": {"type": ["string", "null"]},
+    "stable_key": {"type": "string"},
+    "metadata": {"type": "object"}
+  },
+  "anyOf": [
+    {"properties": {"excerpt": {"minLength": 1}}},
+    {"properties": {"observation": {"minLength": 1}}}
+  ]
+}

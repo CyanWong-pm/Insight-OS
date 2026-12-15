@@ -1,0 +1,50 @@
+{
+  "id": "candidate-sample",
+  "name": "Rakazo",
+  "website": "https://www.producthunt.com/r/example",
+  "url": "https://www.producthunt.com/products/rakazo",
+  "description": "A fictional test workspace.",
+  "sources": [
+    {
+      "id": "S1",
+      "kind": "launch_record",
+      "title": "Sample launch",
+      "url": "https://www.producthunt.com/products/rakazo",
+      "excerpt": "Open the sample workshop and choose a blank project. Each project starts with a single empty page for notes.\nInvite a second editor with a temporary link. A list of invited editors appears in the project sidebar.\nAfter adding the first note, review its sources, preview the article and save a copy of the completed draft.\nThe demo uses only invented entries and has no external data connections."
+    },
+    {
+      "id": "S2",
+      "kind": "community_comment",
+      "title": "Sample comment",
+      "url": "https://www.producthunt.com/products/rakazo?comment=1",
+      "excerpt": "Try the demo at https://rakazo.com/"
+    }
+  ],
+  "feedback": [
+    {
+      "url": "https://www.producthunt.com/products/rakazo?comment=1",
+      "text": "Try the demo at https://rakazo.com/",
+      "kind": "community_comment",
+      "author_role": "unknown"
+    }
+  ],
+  "breakdown": {
+    "status": "pending",
+    "source_ids": []
+  },
+  "existing_article": {
+    "id": "article-existing",
+    "research": {
+      "product_brief_snapshot": {
+        "candidate_id": "candidate-sample",
+        "overview": "Frozen prior article"
+      },
+      "sources": [
+        {
+          "id": "S1",
+          "excerpt": "Different article source"
+        }
+      ]
+    }
+  }
+}

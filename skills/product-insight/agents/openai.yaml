@@ -1,0 +1,7 @@
+interface:
+  display_name: "Product Insight"
+  short_description: "用动态研究、实测与可追溯证据形成产品洞察"
+  default_prompt: "Use $product-insight to research this product, verify its core claim, and plan evidence-linked deliverables."
+
+policy:
+  allow_implicit_invocation: true

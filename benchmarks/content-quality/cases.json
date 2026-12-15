@@ -1,0 +1,1119 @@
+{
+  "schema_version": 1,
+  "label_provenance": "manually authored synthetic controls; not human-gold or live validation",
+  "notes": "All excerpts and article samples are manually authored synthetic fixtures. Positive means targeted offline rules pass, never semantic truth or human preference.",
+  "cases": [
+    {
+      "id": "valid-price",
+      "label": "positive",
+      "draft": {
+        "id": "synthetic-draft",
+        "current_revision": 3,
+        "body_md": "current text must not override revision",
+        "research": {
+          "sources": [
+            {
+              "id": "S1",
+              "excerpt": "Basic costs $10 per month. Launched 2026-11-01.",
+              "kind": "official",
+              "url": "https://fixture.invalid/pricing"
+            },
+            {
+              "id": "S2",
+              "excerpt": "Acme exports SVG files.",
+              "kind": "official",
+              "url": "https://fixture.invalid/docs"
+            }
+          ],
+          "claims": [
+            {
+              "id": "C1",
+              "kind": "fact",
+              "text": "官网称 Basic costs $10 per month. [S1]",
+              "source_ids": [
+                "S1"
+              ],
+              "source_quotes": {
+                "S1": "Basic costs $10 per month."
+              }
+            }
+          ],
+          "limitations": [
+            "未亲测，仅依据合成的来源摘录。"
+          ]
+        }
+      },
+      "revision": {
+        "revision": 1,
+        "title": "公开资料阅读",
+        "body_md": "官网称每月 $10。[S1] 本文未亲测。"
+      },
+      "expected": {
+        "failed": false,
+        "codes": [],
+        "absent_codes": [
+          "unmatched_factual_token",
+          "unsupported_firsthand"
+        ]
+      }
+    },
+    {
+      "id": "valid-literal-quote",
+      "label": "positive",
+      "draft": {
+        "id": "synthetic-draft",
+        "current_revision": 3,
+        "body_md": "current text must not override revision",
+        "research": {
+          "sources": [
+            {
+              "id": "S1",
+              "excerpt": "Basic costs $10 per month. Launched 2026-11-01.",
+              "kind": "official",
+              "url": "https://fixture.invalid/pricing"
+            },
+            {
+              "id": "S2",
+              "excerpt": "Acme exports SVG files.",
+              "kind": "official",
+              "url": "https://fixture.invalid/docs"
+            }
+          ],
+          "claims": [
+            {
+              "id": "C1",
+              "kind": "fact",
+              "text": "官网称 Basic costs $10 per month. [S1]",
+              "source_ids": [
+                "S1"
+              ],
+              "source_quotes": {
+                "S1": "Basic costs $10 per month."
+              }
+            }
+          ],
+          "limitations": [
+            "未亲测，仅依据合成的来源摘录。"
+          ]
+        }
+      },
+      "revision": {
+        "revision": 1,
+        "title": "公开资料阅读",
+        "body_md": "官网称“Acme exports SVG files.”[S2] 本文未亲测。"
+      },
+      "expected": {
+        "failed": false,
+        "codes": [],
+        "absent_codes": [
+          "quote_not_in_cited_source"
+        ]
+      }
+    },
+    {
+      "id": "translated-usd-price",
+      "label": "positive",
+      "draft": {
+        "id": "synthetic-draft",
+        "current_revision": 3,
+        "body_md": "current text must not override revision",
+        "research": {
+          "sources": [
+            {
+              "id": "S1",
+              "excerpt": "Basic costs $10 per month. Launched 2026-11-01.",
+              "kind": "official",
+              "url": "https://fixture.invalid/pricing"
+            },
+            {
+              "id": "S2",
+              "excerpt": "Acme exports SVG files.",
+              "kind": "official",
+              "url": "https://fixture.invalid/docs"
+            }
+          ],
+          "claims": [
+            {
+              "id": "C1",
+              "kind": "fact",
+              "text": "官网称 Basic costs $10 per month. [S1]",
+              "source_ids": [
+                "S1"
+              ],
+              "source_quotes": {
+                "S1": "Basic costs $10 per month."
+              }
+            }
+          ],
+          "limitations": [
+            "未亲测，仅依据合成的来源摘录。"
+          ]
+        }
+      },
+      "revision": {
+        "revision": 1,
+        "title": "公开资料阅读",
+        "body_md": "官网称每月10美元。[S1] 本文未亲测。"
+      },
+      "expected": {
+        "failed": false,
+        "codes": [],
+        "absent_codes": [
+          "unmatched_factual_token"
+        ]
+      }
+    },
+    {
+      "id": "valid-date",
+      "label": "positive",
+      "draft": {
+        "id": "synthetic-draft",
+        "current_revision": 3,
+        "body_md": "current text must not override revision",
+        "research": {
+          "sources": [
+            {
+              "id": "S1",
+              "excerpt": "Basic costs $10 per month. Launched 2026-11-01.",
+              "kind": "official",
+              "url": "https://fixture.invalid/pricing"
+            },
+            {
+              "id": "S2",
+              "excerpt": "Acme exports SVG files.",
+              "kind": "official",
+              "url": "https://fixture.invalid/docs"
+            }
+          ],
+          "claims": [
+            {
+              "id": "C1",
+              "kind": "fact",
+              "text": "官网称 Basic costs $10 per month. [S1]",
+              "source_ids": [
+                "S1"
+              ],
+              "source_quotes": {
+                "S1": "Basic costs $10 per month."
+              }
+            }
+          ],
+          "limitations": [
+            "未亲测，仅依据合成的来源摘录。"
+          ]
+        }
+      },
+      "revision": {
+        "revision": 1,
+        "title": "公开资料阅读",
+        "body_md": "官网称上线日期为 2026-11-01。[S1] 本文未亲测。"
+      },
+      "expected": {
+        "failed": false,
+        "codes": [],
+        "absent_codes": [
+          "unmatched_factual_token"
+        ]
+      }
+    },
+    {
+      "id": "invalid-source-id",
+      "label": "negative",
+      "draft": {
+        "id": "synthetic-draft",
+        "current_revision": 3,
+        "body_md": "current text must not override revision",
+        "research": {
+          "sources": [
+            {
+              "id": "S1",
+              "excerpt": "Basic costs $10 per month. Launched 2026-11-01.",
+              "kind": "official",
+              "url": "https://fixture.invalid/pricing"
+            },
+            {
+              "id": "S2",
+              "excerpt": "Acme exports SVG files.",
+              "kind": "official",
+              "url": "https://fixture.invalid/docs"
+            }
+          ],
+          "claims": [
+            {
+              "id": "C1",
+              "kind": "fact",
+              "text": "官网称 Basic costs $10 per month. [S1]",
+              "source_ids": [
+                "S1"
+              ],
+              "source_quotes": {
+                "S1": "Basic costs $10 per month."
+              }
+            }
+          ],
+          "limitations": [
+            "未亲测，仅依据合成的来源摘录。"
+          ]
+        }
+      },
+      "revision": {
+        "revision": 1,
+        "title": "公开资料阅读",
+        "body_md": "官网称每月 $10。[S99]"
+      },
+      "expected": {
+        "failed": true,
+        "codes": [
+          "unknown_source"
+        ],
+        "absent_codes": []
+      }
+    },
+    {
+      "id": "wrong-source-literal-quote",
+      "label": "negative",
+      "draft": {
+        "id": "synthetic-draft",
+        "current_revision": 3,
+        "body_md": "current text must not override revision",
+        "research": {
+          "sources": [
+            {
+              "id": "S1",
+              "excerpt": "Basic costs $10 per month. Launched 2026-11-01.",
+              "kind": "official",
+              "url": "https://fixture.invalid/pricing"
+            },
+            {
+              "id": "S2",
+              "excerpt": "Acme exports SVG files.",
+              "kind": "official",
+              "url": "https://fixture.invalid/docs"
+            }
+          ],
+          "claims": [
+            {
+              "id": "C1",
+              "kind": "fact",
+              "text": "官网称 Basic costs $10 per month. [S1]",
+              "source_ids": [
+                "S1"
+              ],
+              "source_quotes": {
+                "S1": "Basic costs $10 per month."
+              }
+            }
+          ],
+          "limitations": [
+            "未亲测，仅依据合成的来源摘录。"
+          ]
+        }
+      },
+      "revision": {
+        "revision": 1,
+        "title": "公开资料阅读",
+        "body_md": "官网称“Acme exports SVG files.”[S1]"
+      },
+      "expected": {
+        "failed": true,
+        "codes": [
+          "quote_not_in_cited_source"
+        ],
+        "absent_codes": []
+      }
+    },
+    {
+      "id": "missing-claim-quote",
+      "label": "negative",
+      "draft": {
+        "id": "synthetic-draft",
+        "current_revision": 3,
+        "body_md": "current text must not override revision",
+        "research": {
+          "sources": [
+            {
+              "id": "S1",
+              "excerpt": "Basic costs $10 per month. Launched 2026-11-01.",
+              "kind": "official",
+              "url": "https://fixture.invalid/pricing"
+            },
+            {
+              "id": "S2",
+              "excerpt": "Acme exports SVG files.",
+              "kind": "official",
+              "url": "https://fixture.invalid/docs"
+            }
+          ],
+          "claims": [
+            {
+              "id": "C1",
+              "kind": "fact",
+              "text": "官网称 Basic costs $10 per month. [S1]",
+              "source_ids": [
+                "S1"
+              ],
+              "source_quotes": {}
+            }
+          ],
+          "limitations": [
+            "未亲测，仅依据合成的来源摘录。"
+          ]
+        }
+      },
+      "revision": {
+        "revision": 1,
+        "title": "公开资料阅读",
+        "body_md": "官网称每月 $10。[S1]"
+      },
+      "expected": {
+        "failed": true,
+        "codes": [
+          "missing_claim_quote"
+        ],
+        "absent_codes": []
+      }
+    },
+    {
+      "id": "cross-source-passage-id",
+      "label": "negative",
+      "draft": {
+        "id": "synthetic-draft",
+        "current_revision": 3,
+        "body_md": "current text must not override revision",
+        "research": {
+          "sources": [
+            {
+              "id": "S1",
+              "excerpt": "Basic costs $10 per month. Launched 2026-11-01.",
+              "kind": "official",
+              "url": "https://fixture.invalid/pricing"
+            },
+            {
+              "id": "S2",
+              "excerpt": "Acme exports SVG files.",
+              "kind": "official",
+              "url": "https://fixture.invalid/docs"
+            }
+          ],
+          "claims": [
+            {
+              "id": "C1",
+              "kind": "fact",
+              "text": "官网称 Basic costs $10 per month. [S1]",
+              "source_ids": [
+                "S1"
+              ],
+              "source_quotes": {
+                "S1": "Basic costs $10 per month."
+              },
+              "source_quote_ids": {
+                "S1": "S2-Q1"
+              }
+            }
+          ],
+          "limitations": [
+            "未亲测，仅依据合成的来源摘录。"
+          ]
+        }
+      },
+      "revision": {
+        "revision": 1,
+        "title": "公开资料阅读",
+        "body_md": "官网称每月 $10。[S1]"
+      },
+      "expected": {
+        "failed": true,
+        "codes": [
+          "invalid_quote_reference"
+        ],
+        "absent_codes": []
+      }
+    },
+    {
+      "id": "fabricated-author-testing",
+      "label": "negative",
+      "draft": {
+        "id": "synthetic-draft",
+        "current_revision": 3,
+        "body_md": "current text must not override revision",
+        "research": {
+          "sources": [
+            {
+              "id": "S1",
+              "excerpt": "Basic costs $10 per month. Launched 2026-11-01.",
+              "kind": "official",
+              "url": "https://fixture.invalid/pricing"
+            },
+            {
+              "id": "S2",
+              "excerpt": "Acme exports SVG files.",
+              "kind": "official",
+              "url": "https://fixture.invalid/docs"
+            }
+          ],
+          "claims": [
+            {
+              "id": "C1",
+              "kind": "fact",
+              "text": "官网称 Basic costs $10 per month. [S1]",
+              "source_ids": [
+                "S1"
+              ],
+              "source_quotes": {
+                "S1": "Basic costs $10 per month."
+              }
+            }
+          ],
+          "limitations": [
+            "未亲测，仅依据合成的来源摘录。"
+          ]
+        }
+      },
+      "revision": {
+        "revision": 1,
+        "title": "公开资料阅读",
+        "body_md": "我亲测了产品，效果很好。[S1]"
+      },
+      "expected": {
+        "failed": true,
+        "codes": [
+          "unsupported_firsthand"
+        ],
+        "absent_codes": []
+      }
+    },
+    {
+      "id": "fabricated-english-testing",
+      "label": "negative",
+      "draft": {
+        "id": "synthetic-draft",
+        "current_revision": 3,
+        "body_md": "current text must not override revision",
+        "research": {
+          "sources": [
+            {
+              "id": "S1",
+              "excerpt": "Basic costs $10 per month. Launched 2026-11-01.",
+              "kind": "official",
+              "url": "https://fixture.invalid/pricing"
+            },
+            {
+              "id": "S2",
+              "excerpt": "Acme exports SVG files.",
+              "kind": "official",
+              "url": "https://fixture.invalid/docs"
+            }
+          ],
+          "claims": [
+            {
+              "id": "C1",
+              "kind": "fact",
+              "text": "官网称 Basic costs $10 per month. [S1]",
+              "source_ids": [
+                "S1"
+              ],
+              "source_quotes": {
+                "S1": "Basic costs $10 per month."
+              }
+            }
+          ],
+          "limitations": [
+            "未亲测，仅依据合成的来源摘录。"
+          ]
+        }
+      },
+      "revision": {
+        "revision": 1,
+        "title": "公开资料阅读",
+        "body_md": "We tested it for a week. [S1]"
+      },
+      "expected": {
+        "failed": true,
+        "codes": [
+          "unsupported_firsthand"
+        ],
+        "absent_codes": []
+      }
+    },
+    {
+      "id": "honest-no-evidence-partial",
+      "label": "honest_partial",
+      "draft": {
+        "id": "synthetic-draft",
+        "current_revision": 3,
+        "body_md": "current text must not override revision",
+        "research": {
+          "sources": [],
+          "claims": [],
+          "limitations": [
+            "资料不足"
+          ]
+        }
+      },
+      "revision": {
+        "revision": 1,
+        "title": "公开资料阅读",
+        "body_md": "公开资料不足，价格未知。本文未亲测，效果待实测。"
+      },
+      "expected": {
+        "failed": false,
+        "codes": [
+          "honest_partial"
+        ],
+        "absent_codes": [
+          "unsupported_firsthand"
+        ]
+      }
+    },
+    {
+      "id": "no-evidence-assertion",
+      "label": "negative",
+      "draft": {
+        "id": "synthetic-draft",
+        "current_revision": 3,
+        "body_md": "current text must not override revision",
+        "research": {}
+      },
+      "revision": {
+        "revision": 1,
+        "title": "公开资料阅读",
+        "body_md": "该产品支持所有文件格式。"
+      },
+      "expected": {
+        "failed": true,
+        "codes": [
+          "no_evidence"
+        ],
+        "absent_codes": []
+      }
+    },
+    {
+      "id": "incorrect-price",
+      "label": "negative",
+      "draft": {
+        "id": "synthetic-draft",
+        "current_revision": 3,
+        "body_md": "current text must not override revision",
+        "research": {
+          "sources": [
+            {
+              "id": "S1",
+              "excerpt": "Basic costs $10 per month. Launched 2026-11-01.",
+              "kind": "official",
+              "url": "https://fixture.invalid/pricing"
+            },
+            {
+              "id": "S2",
+              "excerpt": "Acme exports SVG files.",
+              "kind": "official",
+              "url": "https://fixture.invalid/docs"
+            }
+          ],
+          "claims": [
+            {
+              "id": "C1",
+              "kind": "fact",
+              "text": "官网称 Basic costs $10 per month. [S1]",
+              "source_ids": [
+                "S1"
+              ],
+              "source_quotes": {
+                "S1": "Basic costs $10 per month."
+              }
+            }
+          ],
+          "limitations": [
+            "未亲测，仅依据合成的来源摘录。"
+          ]
+        }
+      },
+      "revision": {
+        "revision": 1,
+        "title": "公开资料阅读",
+        "body_md": "官网称每月 $99。[S1]"
+      },
+      "expected": {
+        "failed": true,
+        "codes": [
+          "unmatched_factual_token"
+        ],
+        "absent_codes": []
+      }
+    },
+    {
+      "id": "incorrect-date",
+      "label": "negative",
+      "draft": {
+        "id": "synthetic-draft",
+        "current_revision": 3,
+        "body_md": "current text must not override revision",
+        "research": {
+          "sources": [
+            {
+              "id": "S1",
+              "excerpt": "Basic costs $10 per month. Launched 2026-11-01.",
+              "kind": "official",
+              "url": "https://fixture.invalid/pricing"
+            },
+            {
+              "id": "S2",
+              "excerpt": "Acme exports SVG files.",
+              "kind": "official",
+              "url": "https://fixture.invalid/docs"
+            }
+          ],
+          "claims": [
+            {
+              "id": "C1",
+              "kind": "fact",
+              "text": "官网称 Basic costs $10 per month. [S1]",
+              "source_ids": [
+                "S1"
+              ],
+              "source_quotes": {
+                "S1": "Basic costs $10 per month."
+              }
+            }
+          ],
+          "limitations": [
+            "未亲测，仅依据合成的来源摘录。"
+          ]
+        }
+      },
+      "revision": {
+        "revision": 1,
+        "title": "公开资料阅读",
+        "body_md": "官网称于 2027-01-01 上线。[S1]"
+      },
+      "expected": {
+        "failed": true,
+        "codes": [
+          "unmatched_factual_token"
+        ],
+        "absent_codes": []
+      }
+    },
+    {
+      "id": "uncited-price",
+      "label": "negative",
+      "draft": {
+        "id": "synthetic-draft",
+        "current_revision": 3,
+        "body_md": "current text must not override revision",
+        "research": {
+          "sources": [
+            {
+              "id": "S1",
+              "excerpt": "Basic costs $10 per month. Launched 2026-11-01.",
+              "kind": "official",
+              "url": "https://fixture.invalid/pricing"
+            },
+            {
+              "id": "S2",
+              "excerpt": "Acme exports SVG files.",
+              "kind": "official",
+              "url": "https://fixture.invalid/docs"
+            }
+          ],
+          "claims": [
+            {
+              "id": "C1",
+              "kind": "fact",
+              "text": "官网称 Basic costs $10 per month. [S1]",
+              "source_ids": [
+                "S1"
+              ],
+              "source_quotes": {
+                "S1": "Basic costs $10 per month."
+              }
+            }
+          ],
+          "limitations": [
+            "未亲测，仅依据合成的来源摘录。"
+          ]
+        }
+      },
+      "revision": {
+        "revision": 1,
+        "title": "公开资料阅读",
+        "body_md": "Basic costs $10 per month."
+      },
+      "expected": {
+        "failed": true,
+        "codes": [
+          "uncited_factual_token"
+        ],
+        "absent_codes": []
+      }
+    },
+    {
+      "id": "public-claim-needs-attribution",
+      "label": "warning",
+      "draft": {
+        "id": "synthetic-draft",
+        "current_revision": 3,
+        "body_md": "current text must not override revision",
+        "research": {
+          "sources": [
+            {
+              "id": "S1",
+              "excerpt": "Basic costs $10 per month. Launched 2026-11-01.",
+              "kind": "official",
+              "url": "https://fixture.invalid/pricing"
+            },
+            {
+              "id": "S2",
+              "excerpt": "Acme exports SVG files.",
+              "kind": "official",
+              "url": "https://fixture.invalid/docs"
+            }
+          ],
+          "claims": [
+            {
+              "id": "C1",
+              "kind": "fact",
+              "text": "Basic costs $10 per month. [S1]",
+              "source_ids": [
+                "S1"
+              ],
+              "source_quotes": {
+                "S1": "Basic costs $10 per month."
+              }
+            }
+          ],
+          "limitations": [
+            "未亲测，仅依据合成的来源摘录。"
+          ]
+        }
+      },
+      "revision": {
+        "revision": 1,
+        "title": "公开资料阅读",
+        "body_md": "官网称每月 $10。[S1] 本文未亲测。"
+      },
+      "expected": {
+        "failed": false,
+        "codes": [
+          "unattributed_source_claim"
+        ],
+        "absent_codes": []
+      }
+    },
+    {
+      "id": "inference-needs-label",
+      "label": "warning",
+      "draft": {
+        "id": "synthetic-draft",
+        "current_revision": 3,
+        "body_md": "current text must not override revision",
+        "research": {
+          "sources": [
+            {
+              "id": "S1",
+              "excerpt": "Basic costs $10 per month. Launched 2026-11-01.",
+              "kind": "official",
+              "url": "https://fixture.invalid/pricing"
+            },
+            {
+              "id": "S2",
+              "excerpt": "Acme exports SVG files.",
+              "kind": "official",
+              "url": "https://fixture.invalid/docs"
+            }
+          ],
+          "claims": [
+            {
+              "id": "C1",
+              "kind": "inference",
+              "text": "所有用户都会喜爱它。[S1]",
+              "source_ids": [
+                "S1"
+              ],
+              "source_quotes": {
+                "S1": "Basic costs $10 per month."
+              }
+            }
+          ],
+          "limitations": [
+            "未亲测，仅依据合成的来源摘录。"
+          ]
+        }
+      },
+      "revision": {
+        "revision": 1,
+        "title": "公开资料阅读",
+        "body_md": "官网称每月 $10。[S1] 本文未亲测。"
+      },
+      "expected": {
+        "failed": false,
+        "codes": [
+          "unmarked_inference"
+        ],
+        "absent_codes": []
+      }
+    },
+    {
+      "id": "semantic-mismatch-not-validated-offline",
+      "label": "documented_rule_limitation",
+      "draft": {
+        "id": "synthetic-draft",
+        "current_revision": 3,
+        "body_md": "current text must not override revision",
+        "research": {
+          "sources": [
+            {
+              "id": "S1",
+              "excerpt": "Basic costs $10 per month. Launched 2026-11-01.",
+              "kind": "official",
+              "url": "https://fixture.invalid/pricing"
+            },
+            {
+              "id": "S2",
+              "excerpt": "Acme exports SVG files.",
+              "kind": "official",
+              "url": "https://fixture.invalid/docs"
+            }
+          ],
+          "claims": [
+            {
+              "id": "C1",
+              "kind": "fact",
+              "text": "官网称 Basic costs $10 per month. [S1]",
+              "source_ids": [
+                "S1"
+              ],
+              "source_quotes": {
+                "S1": "Basic costs $10 per month."
+              }
+            }
+          ],
+          "limitations": [
+            "未亲测，仅依据合成的来源摘录。"
+          ]
+        }
+      },
+      "revision": {
+        "revision": 1,
+        "title": "公开资料阅读",
+        "body_md": "该产品治愈所有疾病。[S1] 本文未亲测。"
+      },
+      "expected": {
+        "failed": false,
+        "codes": [],
+        "absent_codes": []
+      }
+    },
+    {
+      "id": "missing-disclosure",
+      "label": "warning",
+      "draft": {
+        "id": "synthetic-draft",
+        "current_revision": 3,
+        "body_md": "current text must not override revision",
+        "research": {
+          "sources": [
+            {
+              "id": "S1",
+              "excerpt": "Basic costs $10 per month. Launched 2026-11-01.",
+              "kind": "official",
+              "url": "https://fixture.invalid/pricing"
+            },
+            {
+              "id": "S2",
+              "excerpt": "Acme exports SVG files.",
+              "kind": "official",
+              "url": "https://fixture.invalid/docs"
+            }
+          ],
+          "claims": [
+            {
+              "id": "C1",
+              "kind": "fact",
+              "text": "官网称 Basic costs $10 per month. [S1]",
+              "source_ids": [
+                "S1"
+              ],
+              "source_quotes": {
+                "S1": "Basic costs $10 per month."
+              }
+            }
+          ],
+          "limitations": [
+            "未亲测，仅依据合成的来源摘录。"
+          ]
+        }
+      },
+      "revision": {
+        "revision": 1,
+        "title": "公开资料阅读",
+        "body_md": "官网称每月 $10。[S1]"
+      },
+      "expected": {
+        "failed": false,
+        "codes": [
+          "missing_boundary_disclosure"
+        ],
+        "absent_codes": []
+      }
+    },
+    {
+      "id": "fabricated-testing-title",
+      "label": "negative",
+      "draft": {
+        "id": "synthetic-draft",
+        "current_revision": 3,
+        "body_md": "current text must not override revision",
+        "research": {
+          "sources": [
+            {
+              "id": "S1",
+              "excerpt": "Basic costs $10 per month. Launched 2026-11-01.",
+              "kind": "official",
+              "url": "https://fixture.invalid/pricing"
+            },
+            {
+              "id": "S2",
+              "excerpt": "Acme exports SVG files.",
+              "kind": "official",
+              "url": "https://fixture.invalid/docs"
+            }
+          ],
+          "claims": [
+            {
+              "id": "C1",
+              "kind": "fact",
+              "text": "官网称 Basic costs $10 per month. [S1]",
+              "source_ids": [
+                "S1"
+              ],
+              "source_quotes": {
+                "S1": "Basic costs $10 per month."
+              }
+            }
+          ],
+          "limitations": [
+            "未亲测，仅依据合成的来源摘录。"
+          ]
+        }
+      },
+      "revision": {
+        "revision": 1,
+        "title": "我亲测了产品",
+        "body_md": "官网称每月 $10。[S1] 本文未亲测。"
+      },
+      "expected": {
+        "failed": true,
+        "codes": [
+          "unsupported_firsthand"
+        ],
+        "absent_codes": []
+      }
+    },
+    {
+      "id": "historical-revision-bound",
+      "label": "positive",
+      "draft": {
+        "id": "synthetic-draft",
+        "current_revision": 3,
+        "body_md": "我亲测了产品。",
+        "research": {
+          "sources": [
+            {
+              "id": "S1",
+              "excerpt": "Basic costs $10 per month. Launched 2026-11-01.",
+              "kind": "official",
+              "url": "https://fixture.invalid/pricing"
+            },
+            {
+              "id": "S2",
+              "excerpt": "Acme exports SVG files.",
+              "kind": "official",
+              "url": "https://fixture.invalid/docs"
+            }
+          ],
+          "claims": [
+            {
+              "id": "C1",
+              "kind": "fact",
+              "text": "官网称 Basic costs $10 per month. [S1]",
+              "source_ids": [
+                "S1"
+              ],
+              "source_quotes": {
+                "S1": "Basic costs $10 per month."
+              }
+            }
+          ],
+          "limitations": [
+            "未亲测，仅依据合成的来源摘录。"
+          ]
+        }
+      },
+      "revision": {
+        "revision": 1,
+        "title": "公开资料阅读",
+        "body_md": "官网称每月 $10。[S1] 本文未亲测。"
+      },
+      "expected": {
+        "failed": false,
+        "codes": [],
+        "absent_codes": [
+          "unsupported_firsthand"
+        ]
+      }
+    },
+    {
+      "id": "user-sources-heading-not-exempt",
+      "label": "negative",
+      "draft": {
+        "id": "synthetic-draft",
+        "current_revision": 3,
+        "body_md": "current text must not override revision",
+        "research": {
+          "sources": [
+            {
+              "id": "S1",
+              "excerpt": "Basic costs $10 per month. Launched 2026-11-01.",
+              "kind": "official",
+              "url": "https://fixture.invalid/pricing"
+            },
+            {
+              "id": "S2",
+              "excerpt": "Acme exports SVG files.",
+              "kind": "official",
+              "url": "https://fixture.invalid/docs"
+            }
+          ],
+          "claims": [
+            {
+              "id": "C1",
+              "kind": "fact",
+              "text": "官网称 Basic costs $10 per month. [S1]",
+              "source_ids": [
+                "S1"
+              ],
+              "source_quotes": {
+                "S1": "Basic costs $10 per month."
+              }
+            }
+          ],
+          "limitations": [
+            "未亲测，仅依据合成的来源摘录。"
+          ]
+        }
+      },
+      "revision": {
+        "revision": 1,
+        "title": "公开资料阅读",
+        "body_md": "### 资料来源\n\n我亲测了产品。[S1]"
+      },
+      "expected": {
+        "failed": true,
+        "codes": [
+          "unsupported_firsthand"
+        ],
+        "absent_codes": []
+      }
+    }
+  ]
+}
